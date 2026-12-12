@@ -4,6 +4,10 @@
 // all registered function names and writes them to sprig_stubs.go.
 // The production binary does NOT depend on sprig at all.
 //
+// sprig_stubs.go is committed so that `go install` works without running the
+// generator (`go install` cannot run `go generate`); CI fails if it is out of
+// date. Regenerate after changing the sprig version in go.mod:
+//
 //   go generate ./...
 
 package main
