@@ -104,13 +104,19 @@ curl -L https://github.com/digitalstudium/helmfmt/releases/latest/download/helmf
 
 #### First method
 
+```bash
+brew install digitalstudium/tap/helmfmt
+```
+
+#### Second method
+
 Download it from [releases](https://github.com/digitalstudium/helmfmt/releases) and put into `PATH` folder, e. g. for Linux:
 
 ```bash
 sudo install ./Downloads/helmfmt /usr/local/bin/
 ```
 
-#### Second method
+#### Third method
 
 ```bash
 go install github.com/digitalstudium/helmfmt@latest
@@ -122,7 +128,7 @@ Then add `$HOME/go/bin/` to `PATH` if not already done:
 echo 'export PATH=$PATH:$HOME/go/bin' >> ~/.bashrc && source ~/.bashrc
 ```
 
-#### Third method
+#### Fourth method
 
 ```bash
 git clone https://github.com/digitalstudium/helmfmt
