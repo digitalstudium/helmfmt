@@ -22,6 +22,19 @@ archives:
       {{- else if eq .Arch "386" }}i386
       {{- else }}{{ .Arch }}{{ end }}
 
+brews:
+  - name: helmfmt
+    repository:
+      owner: digitalstudium
+      name: homebrew-tap
+      token: "{{ .Env.HOMEBREW_TAP_TOKEN }}"
+    directory: Formula
+    homepage: "https://github.com/digitalstudium/helmfmt"
+    description: "Code formatter for helm charts"
+    license: "GPL-3.0"
+    test: |
+      system "#{bin}/helmfmt --version"
+
 release:
   github:
     owner: digitalstudium
