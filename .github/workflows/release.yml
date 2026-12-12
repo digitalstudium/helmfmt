@@ -27,8 +27,10 @@ jobs:
         with:
           go-version: "1.25"
 
-      - name: Regenerate stubs
-        run: go generate ./...
+      - name: Check generated stubs are up to date
+        run: |
+          go generate ./...
+          git diff --exit-code sprig_stubs.go
 
       - name: Run tests
         run: go test -v ./...
@@ -68,8 +70,10 @@ jobs:
         with:
           go-version: "1.25"
 
-      - name: Regenerate stubs
-        run: go generate ./...
+      - name: Check generated stubs are up to date
+        run: |
+          go generate ./...
+          git diff --exit-code sprig_stubs.go
 
       - name: Read version and create tag
         id: version
